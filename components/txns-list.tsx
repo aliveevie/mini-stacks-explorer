@@ -47,6 +47,17 @@ export function TransactionsList({
 
   const hasMoreTransactions = allTxns.results.length < allTxns.total;
 
+  if (allTxns.results.length === 0) {
+    return (
+      <div className="flex flex-col items-center justify-center gap-4 p-12 border rounded-md border-gray-800">
+        <p className="text-xl text-gray-400">No transactions found</p>
+        <p className="text-sm text-gray-500">
+          This address hasn't made any transactions yet
+        </p>
+      </div>
+    );
+  }
+
   return (
     <div className="flex flex-col gap-4">
       <div className="flex flex-col border rounded-md divide-y border-gray-800 divide-gray-800">
