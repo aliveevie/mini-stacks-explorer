@@ -45,6 +45,8 @@ export function TransactionsList({
     }
   }
 
+  const hasMoreTransactions = allTxns.results.length < allTxns.total;
+
   return (
     <div className="flex flex-col gap-4">
       <div className="flex flex-col border rounded-md divide-y border-gray-800 divide-gray-800">
@@ -54,14 +56,21 @@ export function TransactionsList({
           </div>
         ))}
       </div>
-      <button
-        type="button"
-        className="px-4 py-2 rounded-lg w-fit border border-gray-800 mx-auto text-center hover:bg-gray-900 transition-all disabled:opacity-50 disabled:cursor-not-allowed"
-        onClick={loadMoreTxns}
-        disabled={loading}
-      >
-        {loading ? "Loading..." : "Load More"}
-      </button>
+      {hasMoreTransactions && (
+        <button
+          type="button"
+          className="px-4 py-2 rounded-lg w-fit border border-gray-800 mx-auto text-center hover:bg-gray-900 transition-all disabled:opacity-50 disabled:cursor-not-allowed"
+          onClick={loadMoreTxns}
+          disabled={loading}
+        >
+          {loading ? "Loading..." : "Load More"}
+        </button>
+      )}
+      {!hasMoreTransactions && allTxns.results.length > 0 && (
+        <p className="text-center text-gray-500 text-sm">
+          No more transactions to load
+        </p>
+      )}
     </div>
   );
 }
