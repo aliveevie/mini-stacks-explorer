@@ -1,36 +1,86 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Stacks Account History
+
+A mini block explorer for Stacks blockchain that allows users to view transaction history for any Stacks address.
+
+## Features
+
+- 🔐 Connect your Stacks wallet (Leather, Xverse, etc.)
+- 🔍 Search for any valid Stacks address
+- 📜 View detailed transaction history with pagination
+- 🎨 Beautiful, modern UI built with Tailwind CSS
+- ⚡ Real-time data from Hiro's Stacks API
+
+## Transaction Types Supported
+
+- **Coinbase**: New block mined on the network
+- **Token Transfer**: Fungible/non-fungible token transfers
+- **Smart Contract**: New contract deployments
+- **Contract Call**: Smart contract function calls
+- **Poison Microblock**: Stacks microblock production
 
 ## Getting Started
 
-First, run the development server:
+First, install the dependencies:
+
+```bash
+npm install
+```
+
+Then, run the development server:
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000) with your browser to see the application.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Tech Stack
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+- **Framework**: Next.js 15 (App Router)
+- **Language**: TypeScript
+- **Styling**: Tailwind CSS
+- **Blockchain SDK**: Stacks.js (@stacks/connect, @stacks/transactions)
+- **Icons**: Lucide React
+- **API**: Hiro Stacks API
+
+## Project Structure
+
+```
+├── app/
+│   ├── [address]/     # Dynamic route for address history
+│   ├── layout.tsx     # Root layout with navbar
+│   └── page.tsx       # Homepage
+├── components/
+│   ├── navbar.tsx     # Navigation with wallet & search
+│   ├── txn-details.tsx    # Individual transaction display
+│   └── txns-list.tsx      # Transaction list with pagination
+├── hooks/
+│   └── use-stacks.ts  # Custom wallet connection hook
+└── lib/
+    ├── fetch-address-transactions.ts  # API interaction
+    └── stx-utils.ts   # Helper utilities
+
+```
+
+## How It Works
+
+1. Users can connect their Stacks wallet or search for any address
+2. The app fetches the first 20 transactions from Hiro's API
+3. Transaction details are displayed with type-specific information
+4. Users can load more transactions with pagination
+5. All addresses link to Hiro's block explorer for more details
 
 ## Learn More
 
-To learn more about Next.js, take a look at the following resources:
+This project was built following the LearnWeb3 tutorial: [Building a Mini Block Explorer](https://learnweb3.io/courses/build-full-stack-apps-on-stacks/building-a-mini-block-explorer/)
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+To learn more about Stacks development:
+- [Stacks Documentation](https://docs.stacks.co/)
+- [Hiro Documentation](https://docs.hiro.so/)
+- [Stacks.js](https://github.com/hirosystems/stacks.js)
 
 ## Deploy on Vercel
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new).
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Check out the [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
