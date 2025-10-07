@@ -17,23 +17,32 @@ export function TransactionsList({
   transactions,
 }: TransactionsListProps) {
   const [allTxns, setAllTxns] = useState(transactions);
+  const [loading, setLoading] = useState(false);
 
   // Load another 20 txns
   async function loadMoreTxns() {
-    // The new offset to fetch transaction is the offset we used
-    // in the last request + the number of txns we fetched previously
-    // e.g. if initially we fetched offset = 0 with limit = 20
-    // the new offset would be 0 + 20 = 20 to fetch transactions
-    // 20 to 40
-    const newTxns = await fetchAddressTransactions({
-      address,
-      offset: allTxns.offset + allTxns.limit,
-    });
+    setLoading(true);
+    try {
+      // The new offset to fetch transaction is the offset we used
+      // in the last request + the number of txns we fetched previously
+      // e.g. if initially we fetched offset = 0 with limit = 20
+      // the new offset would be 0 + 20 = 20 to fetch transactions
+      // 20 to 40
+      const newTxns = await fetchAddressTransactions({
+        address,
+        offset: allTxns.offset + allTxns.limit,
+      });
 
-    setAllTxns({
-      ...newTxns,
-      results: [...allTxns.results, ...newTxns.results],
-    });
+      setAllTxns({
+        ...newTxns,
+        results: [...allTxns.results, ...newTxns.results],
+      });
+    } catch (error) {
+      console.error("Error loading more transactions:", error);
+      alert("Failed to load more transactions. Please try again.");
+    } finally {
+      setLoading(false);
+    }
   }
 
   return (
@@ -47,10 +56,11 @@ export function TransactionsList({
       </div>
       <button
         type="button"
-        className="px-4 py-2 rounded-lg w-fit border border-gray-800 mx-auto text-center hover:bg-gray-900 transition-all"
+        className="px-4 py-2 rounded-lg w-fit border border-gray-800 mx-auto text-center hover:bg-gray-900 transition-all disabled:opacity-50 disabled:cursor-not-allowed"
         onClick={loadMoreTxns}
+        disabled={loading}
       >
-        Load More
+        {loading ? "Loading..." : "Load More"}
       </button>
     </div>
   );
